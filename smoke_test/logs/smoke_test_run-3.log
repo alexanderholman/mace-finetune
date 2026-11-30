@@ -1,0 +1,113 @@
+2026-11-29 10:38:18.378 INFO: ===========VERIFYING SETTINGS===========
+2026-11-29 10:38:18.378 INFO: MACE version: 0.3.17
+2026-11-29 10:38:18.379 INFO: Using CPU
+2026-11-29 10:38:18.606 INFO: Using foundation model mace small as initial checkpoint.
+2026-11-29 10:38:19.099 INFO: Using CPU
+2026-11-29 10:38:19.110 INFO: Using head Default out of  ['Default']
+2026-11-29 10:38:19.111 INFO: ===========LOADING INPUT DATA===========
+2026-11-29 10:38:19.111 INFO: Using heads: ['Default']
+2026-11-29 10:38:19.111 INFO: Using the key specifications to parse data:
+2026-11-29 10:38:19.111 INFO: Default: KeySpecification(info_keys={'energy': 'energy', 'stress': 'stress', 'virials': 'REF_virials', 'dipole': 'dipole', 'head': 'head', 'elec_temp': 'elec_temp', 'total_charge': 'total_charge', 'polarizability': 'polarizability', 'total_spin': 'total_spin'}, arrays_keys={'forces': 'forces', 'charges': 'REF_charges', 'magmom': 'REF_magmom', 'magforces': 'REF_magforces'})
+2026-11-29 10:38:19.112 INFO: =============    Processing head Default     ===========
+2026-11-29 10:38:19.173 WARNING: Since ASE version 3.23.0b1, using energy_key 'energy' is no longer safe when communicating between MACE and ASE. We recommend using a different key, rewriting 'energy' to 'REF_energy'. You need to use --energy_key='REF_energy' to specify the chosen key name.
+2026-11-29 10:38:19.175 WARNING: Since ASE version 3.23.0b1, using forces_key 'forces' is no longer safe when communicating between MACE and ASE. We recommend using a different key, rewriting 'forces' to 'REF_forces'. You need to use --forces_key='REF_forces' to specify the chosen key name.
+2026-11-29 10:38:19.177 WARNING: Since ASE version 3.23.0b1, using stress_key 'stress' is no longer safe when communicating between MACE and ASE. We recommend using a different key, rewriting 'stress' to 'REF_stress'. You need to use --stress_key='REF_stress' to specify the chosen key name.
+2026-11-29 10:38:19.180 INFO: Training set 1/1 [energy: 12, stress: 12, virials: 0, dipole components: 0, head: 12, elec_temp: 0, total_charge: 0, polarizability: 0, total_spin: 0, forces: 12, charges: 0, magmom: 0, magforces: 0]
+2026-11-29 10:38:19.180 INFO: Total Training set [energy: 12, stress: 12, virials: 0, dipole components: 0, head: 12, elec_temp: 0, total_charge: 0, polarizability: 0, total_spin: 0, forces: 12, charges: 0, magmom: 0, magforces: 0]
+2026-11-29 10:38:19.194 WARNING: Since ASE version 3.23.0b1, using energy_key 'energy' is no longer safe when communicating between MACE and ASE. We recommend using a different key, rewriting 'energy' to 'REF_energy'. You need to use --energy_key='REF_energy' to specify the chosen key name.
+2026-11-29 10:38:19.195 WARNING: Since ASE version 3.23.0b1, using forces_key 'forces' is no longer safe when communicating between MACE and ASE. We recommend using a different key, rewriting 'forces' to 'REF_forces'. You need to use --forces_key='REF_forces' to specify the chosen key name.
+2026-11-29 10:38:19.195 WARNING: Since ASE version 3.23.0b1, using stress_key 'stress' is no longer safe when communicating between MACE and ASE. We recommend using a different key, rewriting 'stress' to 'REF_stress'. You need to use --stress_key='REF_stress' to specify the chosen key name.
+2026-11-29 10:38:19.197 INFO: Validation set 1/1 [energy: 4, stress: 4, virials: 0, dipole components: 0, head: 4, elec_temp: 0, total_charge: 0, polarizability: 0, total_spin: 0, forces: 4, charges: 0, magmom: 0, magforces: 0]
+2026-11-29 10:38:19.197 INFO: Total Validation set [energy: 4, stress: 4, virials: 0, dipole components: 0, head: 4, elec_temp: 0, total_charge: 0, polarizability: 0, total_spin: 0, forces: 4, charges: 0, magmom: 0, magforces: 0]
+2026-11-29 10:38:19.208 WARNING: Since ASE version 3.23.0b1, using energy_key 'energy' is no longer safe when communicating between MACE and ASE. We recommend using a different key, rewriting 'energy' to 'REF_energy'. You need to use --energy_key='REF_energy' to specify the chosen key name.
+2026-11-29 10:38:19.209 WARNING: Since ASE version 3.23.0b1, using forces_key 'forces' is no longer safe when communicating between MACE and ASE. We recommend using a different key, rewriting 'forces' to 'REF_forces'. You need to use --forces_key='REF_forces' to specify the chosen key name.
+2026-11-29 10:38:19.210 WARNING: Since ASE version 3.23.0b1, using stress_key 'stress' is no longer safe when communicating between MACE and ASE. We recommend using a different key, rewriting 'stress' to 'REF_stress'. You need to use --stress_key='REF_stress' to specify the chosen key name.
+2026-11-29 10:38:19.211 INFO: Test set 1/1 [energy: 4, stress: 4, virials: 0, dipole components: 0, head: 4, elec_temp: 0, total_charge: 0, polarizability: 0, total_spin: 0, forces: 4, charges: 0, magmom: 0, magforces: 0]
+2026-11-29 10:38:19.211 INFO: Total Test set [energy: 4, stress: 4, virials: 0, dipole components: 0, head: 4, elec_temp: 0, total_charge: 0, polarizability: 0, total_spin: 0, forces: 4, charges: 0, magmom: 0, magforces: 0]
+2026-11-29 10:38:19.211 INFO: Total number of configurations: train=12, valid=4, tests=[dft_relaxation_Default: 4],
+2026-11-29 10:38:19.211 INFO: Atomic Numbers used: [np.int64(6), np.int64(14), np.int64(32), np.int64(50)]
+2026-11-29 10:38:19.212 INFO: Estimating E0s from foundation model predictions on training data
+2026-11-29 10:38:19.217 INFO: Estimating E0s using foundation model on 12 configurations with 4 elements
+2026-11-29 10:38:22.398 INFO: ================================================================================
+2026-11-29 10:38:22.398 INFO: E0 ESTIMATION FROM FOUNDATION MODEL
+2026-11-29 10:38:22.398 INFO: ================================================================================
+2026-11-29 10:38:22.398 INFO: Rank of system: 4/4
+2026-11-29 10:38:22.399 INFO: Residuals: [0.65444236]
+2026-11-29 10:38:22.399 INFO: Element 6: foundation E0 = -8.405574 eV, correction = 0.351412 eV, new E0 = -8.054162 eV
+2026-11-29 10:38:22.399 INFO: Element 14: foundation E0 = -7.694793 eV, correction = 0.079220 eV, new E0 = -7.615573 eV
+2026-11-29 10:38:22.399 INFO: Element 32: foundation E0 = -4.708460 eV, correction = 0.172165 eV, new E0 = -4.536295 eV
+2026-11-29 10:38:22.399 INFO: Element 50: foundation E0 = -3.818604 eV, correction = 0.193561 eV, new E0 = -3.625043 eV
+2026-11-29 10:38:22.405 INFO: ================================================================================
+2026-11-29 10:38:22.405 INFO: FIT STATISTICS
+2026-11-29 10:38:22.405 INFO: ================================================================================
+2026-11-29 10:38:22.405 INFO: RMSE before E0 correction: 2.566180 eV
+2026-11-29 10:38:22.405 INFO: RMSE after E0 correction:  0.233531 eV
+2026-11-29 10:38:22.405 INFO: MAE before E0 correction:  2.260326 eV
+2026-11-29 10:38:22.405 INFO: MAE after E0 correction:   0.201445 eV
+2026-11-29 10:38:22.405 INFO: ================================================================================
+2026-11-29 10:38:22.405 INFO: Atomic Energies used (z: eV) for head Default: {6: -8.054161868021126, 14: -7.615573133694854, 32: -4.536294724712084, 50: -3.6250433951293486}
+2026-11-29 10:38:22.405 INFO: Processing datasets for head 'Default'
+2026-11-29 10:38:22.420 INFO: Combining 1 list datasets for head 'Default'
+2026-11-29 10:38:22.464 INFO: Combining 1 list datasets for head 'Default_valid'
+2026-11-29 10:38:22.464 INFO: Combined validation datasets for Default
+2026-11-29 10:38:22.464 INFO: Head 'Default' training dataset size: 12
+2026-11-29 10:38:22.464 INFO: Computing average number of neighbors
+2026-11-29 10:38:22.496 INFO: Average number of neighbors: 47.77777777777778
+2026-11-29 10:38:22.496 INFO: During training the following quantities will be reported: energy, forces
+2026-11-29 10:38:22.496 INFO: ===========MODEL DETAILS===========
+2026-11-29 10:38:22.514 INFO: Loading FOUNDATION model
+2026-11-29 10:38:22.515 INFO: Using filtered elements: [np.int64(6), np.int64(14), np.int64(32), np.int64(50)]
+2026-11-29 10:38:22.515 INFO: Model configuration extracted from foundation model
+2026-11-29 10:38:22.515 INFO: Using weighted loss function for fine-tuning
+2026-11-29 10:38:22.515 INFO: Message passing with hidden irreps 128x0e)
+2026-11-29 10:38:22.515 INFO: 2 layers, each with correlation order: 3 (body order: 4) and spherical harmonics up to: l=3
+2026-11-29 10:38:22.515 INFO: Radial cutoff: 6.0 A (total receptive field for each atom: 12.0 A)
+2026-11-29 10:38:22.515 INFO: Distance transform for radial basis functions: None
+2026-11-29 10:38:25.390 INFO: ===========OPTIMIZER INFORMATION===========
+2026-11-29 10:38:25.390 INFO: Using ADAM as parameter optimizer
+2026-11-29 10:38:25.390 INFO: Batch size: 2
+2026-11-29 10:38:25.390 INFO: Using Exponential Moving Average with decay: 0.999
+2026-11-29 10:38:25.390 INFO: Number of gradient updates: 12
+2026-11-29 10:38:25.390 INFO: Learning rate: 0.001, weight decay: 0.0
+2026-11-29 10:38:25.390 INFO: WeightedEnergyForcesLoss(energy_weight=10.000, forces_weight=10.000)
+2026-11-29 10:38:25.391 INFO: === Layer's learning rates ===
+2026-11-29 10:38:25.391 INFO: Param group 0: lr = 0.001
+2026-11-29 10:38:25.391 INFO: Param group 1: lr = 0.001
+2026-11-29 10:38:25.392 INFO: Param group 2: lr = 0.001
+2026-11-29 10:38:25.392 INFO: Param group 3: lr = 0.001
+2026-11-29 10:38:25.392 INFO: Param group 4: lr = 0.001
+2026-11-29 10:38:25.392 INFO: Using gradient clipping with tolerance=1.000
+2026-11-29 10:38:25.392 INFO: 
+2026-11-29 10:38:25.393 INFO: ===========TRAINING===========
+2026-11-29 10:38:25.393 INFO: Started training, reporting errors on validation set
+2026-11-29 10:38:25.393 INFO: Loss metrics on validation set
+2026-11-29 10:38:27.628 INFO: Initial: head: Default, loss=0.17538862, MAE_E_per_atom=   26.45 meV, MAE_F=  166.76 meV / A
+2026-11-29 10:38:32.606 INFO: Epoch 0: head: Default, loss=0.18949610, MAE_E_per_atom=  148.44 meV, MAE_F=  151.85 meV / A
+2026-11-29 10:38:37.486 INFO: Epoch 1: head: Default, loss=0.36449304, MAE_E_per_atom=  279.24 meV, MAE_F=  172.95 meV / A
+2026-11-29 10:38:37.487 INFO: Training complete
+2026-11-29 10:38:37.487 INFO: 
+2026-11-29 10:38:37.487 INFO: ===========RESULTS===========
+2026-11-29 10:38:37.664 INFO: Loading checkpoint: smoke_test/checkpoints/smoke_test_run-3_epoch-0.pt
+2026-11-29 10:38:37.739 INFO: Loaded Stage one model from epoch 0 for evaluation
+2026-11-29 10:38:37.740 INFO: Saving model to smoke_test/checkpoints/smoke_test_run-3.model
+2026-11-29 10:38:38.068 WARNING: MACE v1.0 removes the _compiled.model / _stagetwo_compiled.model side artifacts: a deliberate, recorded removal: v1 checkpoints are neutral-format only and deployment artifacts come solely from the v1 export command. See the MACE v1.0 migration guide.
+2026-11-29 10:38:38.068 INFO: Compiling model, saving metadata to smoke_test/smoke_test_compiled.model
+2026-11-29 10:38:39.142 INFO: Computing metrics for training, validation, and test sets
+2026-11-29 10:38:39.142 INFO: Skipping evaluation for heads: ['pt_head']
+2026-11-29 10:38:39.143 INFO: Evaluating train_Default ...
+2026-11-29 10:38:40.304 INFO: Evaluating valid_Default ...
+2026-11-29 10:38:42.173 INFO: Error-table on TRAIN and VALID:
++---------------+--------------------+-----------------+------------------+
+|  config_type  | MAE E / meV / atom | MAE F / meV / A | relative F MAE % |
++---------------+--------------------+-----------------+------------------+
+| train_Default |          92.7      |         48.6    |        29.40     |
+| valid_Default |         148.4      |        151.9    |        24.13     |
++---------------+--------------------+-----------------+------------------+
+2026-11-29 10:38:42.173 INFO: Evaluating Default_dft_relaxation_Default ...
+2026-11-29 10:38:43.565 INFO: Error-table on TEST:
++--------------------------------+--------------------+-----------------+------------------+
+|          config_type           | MAE E / meV / atom | MAE F / meV / A | relative F MAE % |
++--------------------------------+--------------------+-----------------+------------------+
+| Default_dft_relaxation_Default |         148.4      |        151.9    |        24.13     |
++--------------------------------+--------------------+-----------------+------------------+
+2026-11-29 10:38:50.400 INFO: Done

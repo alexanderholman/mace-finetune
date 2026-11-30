@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+# smoke-test checkpoints regenerate on re-run (logs/results kept)
+smoke_test/checkpoints/
+# full-run outputs at repo root (large, regenerate)
+*.model
+!smoke_test/*.model
+/results/
+.DS_Store

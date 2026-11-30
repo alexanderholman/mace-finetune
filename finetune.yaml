@@ -1,0 +1,85 @@
+# Fine-tune MACE-MP-0 small on the cleaned group-IV interface set
+# Usage:
+#   mace_run_train --config finetune.yaml            # full run (GPU, see run_finetune_full.sh)
+# CLI args after --config override the values below (used by the smoke test).
+#
+# Foundation: MACE-MP-0 "small" (same as the Delta-model comparison).
+# Data: dataset_clean/ train 470 / val 59 / test 54 (grouped split, no leakage).
+# All frames are single-point DFT interfaces, C/Si/Ge/Sn, mostly 96-264 atoms.
+
+name: "mace_mp0_small_finetune_groupIV"
+seed: 3
+
+# --- foundation / protocol ---
+foundation_model: "small"
+multiheads_finetuning: false
+
+# --- data ---
+train_file: "/home/hatch/workspace/mace-test/dataset_clean/train.xyz"
+valid_file: "/home/hatch/workspace/mace-test/dataset_clean/val.xyz"
+test_file: "/home/hatch/workspace/mace-test/dataset_clean/test.xyz"
+# Data config_type is "dft_relaxation" (a misnomer - nothing was relaxed).
+# MACE defaults unknown types to weight 1.0 anyway (verified in
+# mace/data/utils.py: config_type_weights.get(config_type, 1.0)),
+# but set it explicitly so the weighting is unambiguous.
+config_type_weights: '{"dft_relaxation": 1.0}'
+# Data keys: the xyz files use the plain ASE keys "energy"/"forces"/
+# "stress", but MACE 0.3.17 defaults to REF_energy/REF_forces/REF_stress
+# (mace/tools/default_keys.py) - with the defaults it fails at load
+# time with "None of 'REF_energy', 'REF_forces' ... found" (seen in the
+# first smoke test). Setting the keys to the plain names makes
+# load_from_xyz auto-rewrite them to REF_* internally via
+# get_potential_energy()/get_forces()/get_stress() on the ASE
+# SinglePointCalculator (mace/data/utils.py). Do NOT set REF_* here:
+# the files contain no REF_* keys, so that would fail the same way.
+# The 9-component stress string in the xyz header is read by ASE into
+# correct 6-component Voigt stress (verified: get_stress() on train
+# frame 0 gives [-0.043, -0.043, -0.043, 0, 0, 0]).
+energy_key: "energy"
+forces_key: "forces"
+stress_key: "stress"
+
+# --- loss weights (docs naive fine-tune recipe) ---
+energy_weight: 10.0
+forces_weight: 10.0
+stress_weight: 1.0
+compute_forces: true
+compute_stress: true
+
+# --- reference energies ---
+# "estimated": run the foundation on the train set, take (DFT - MACE)
+# errors, solve least squares for per-element E0 corrections. This
+# directly absorbs the systematic -0.161 eV/atom foundation offset.
+E0s: "estimated"
+scaling: "rms_forces_scaling"
+
+# --- optimisation (docs naive fine-tune recipe) ---
+lr: 0.001
+weight_decay: 0.0
+amsgrad: true
+clip_grad: 1.0
+ema: true
+ema_decay: 0.999
+scheduler: "ReduceLROnPlateau"
+
+# --- batch / epochs ---
+# batch_size 2: cells are 96-264 atoms, so 2 configs/step is ~300 atoms
+# and keeps GPU memory safe. 470 train frames -> 235 steps/epoch.
+batch_size: 2
+valid_batch_size: 4
+# Docs example uses 6 epochs - that is a minimal example, not a
+# prescription. 100 epochs max with patience 30 (early stopping on val)
+# gives the model room to adapt from 470 frames while the val set guards
+# against overfitting / catastrophic forgetting. Expect early stopping
+# well before 100 epochs; see README for the time estimate.
+max_num_epochs: 100
+patience: 30
+eval_interval: 1
+
+# --- precision / device (full run) ---
+default_dtype: "float64"
+device: "cuda"
+
+# --- outputs ---
+work_dir: "run_full"
+error_table: "PerAtomMAE"
